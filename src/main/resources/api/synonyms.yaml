@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Synonyms API Specification for synonym operations
+  description: |-
+    A simple synonyms API that allows three operations:
+    - add synonym
+    - get synonym given synonym string
+  version: 1.0-SNAPSHOT
+servers:
+  - url: https://testenvironment.org/api/v1
+  - url: https://prodenvironment.org/api/v1
+tags:
+  - name: synonyms
+    description: Operations on synonyms
+paths:
+  /synonym/{id}:
+    get:
+      tags:
+        - synonyms
+      summary: Get synonym information
+      description: Get synonym information using synonym string
+      operationId: getSynonym
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Synonym string
+          schema:
+            type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synonym'
+        404:
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SynonymNotFoundError'
+  /synonym/{synonyms}:
+    post:
+      tags:
+        - synonyms
+      summary: Add synonym including synonyms
+      description: Adds synonym values to a synonym
+      operationId: modifySynonym
+      parameters:
+        - name: synonyms
+          in: path
+          required: true
+          description: Synonym strings
+          schema:
+            type: array
+            items:
+              type: string
+      requestBody:
+        description: Synonym string and desired synonym strings to add
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SynonymsRequest'
+        required: true
+      responses:
+        204:
+          description: Success
+        404:
+          description: Synonym not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SynonymNotFoundError'
+components:
+  schemas:
+    Synonym:
+      type: object
+      properties:
+        synonym:
+          type: string
+    SynonymNotFoundError:
+      type: object
+      properties:
+        message:
+          type: string
+    SynonymsRequest:
+      type: object
+      properties:
+        synonym:
+          type: string
+        synonyms:
+          type: array
+          items:
+            type: string
