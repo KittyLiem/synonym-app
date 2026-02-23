@@ -1,95 +1,158 @@
 openapi: 3.0.3
 info:
-  title: Synonyms API Specification for synonym operations
+  title: Synonyms OpenAPI Specification for synonym operations
   description: |-
-    A simple synonyms API that allows three operations:
-    - add synonym
-    - get synonym given synonym string
+    A simple synonyms API that allows four operations:
+    - create a synonym
+    - read a synonym
+    - update a synonym
+    - delete a synonym
   version: 1.0-SNAPSHOT
 servers:
-  - url: https://testenvironment.org/api/v1
-  - url: https://prodenvironment.org/api/v1
+  - url: http://localhost:8080
+    description: Local development server
 tags:
   - name: synonyms
-    description: Operations on synonyms
+    description: CRUD operations on synonyms
 paths:
-  /synonym/{id}:
-    get:
+  /synonyms:
+    post:
       tags:
         - synonyms
-      summary: Get synonym information
-      description: Get synonym information using synonym string
-      operationId: getSynonym
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Synonym string
-          schema:
-            type: string
+      summary: Create a synonym
+      description: Create a synonym
+      operationId: createSynonym
+      requestBody:
+        description: create a synonym
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SynonymRequest'
       responses:
-        200:
+        '201':
           description: Success
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Synonym'
-        404:
+        '400':
+          description: invalid input
+    get:
+      tags:
+        - synonyms
+      summary: Get all synonyms
+      description: Get all synonyms
+      operationId: getAllSynonyms
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Synonym'
+        '404':
+          description: SynonymEntity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SynonymNotFoundError'
+  /synonyms/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags:
+        - synonyms
+      summary: Get synonym by id
+      description: Get synonym by id
+      operationId: getSynonym
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Synonym'
+        '404':
+          description: SynonymEntity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SynonymNotFoundError'
+    put:
+      tags:
+        - synonyms
+      summary: Update a synonym information
+      description: Update synonym information using id
+      operationId: updateSynonym
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Synonym'
+        '404':
           description: Account not found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SynonymNotFoundError'
-  /synonym/{synonyms}:
-    post:
+    delete:
       tags:
         - synonyms
-      summary: Add synonym including synonyms
-      description: Adds synonym values to a synonym
-      operationId: modifySynonym
-      parameters:
-        - name: synonyms
-          in: path
-          required: true
-          description: Synonym strings
-          schema:
-            type: array
-            items:
-              type: string
-      requestBody:
-        description: Synonym string and desired synonym strings to add
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SynonymsRequest'
-        required: true
+      summary: Delete a synonym by id
+      description:  Delete a synonym by id
+      operationId: deleteSynonym
       responses:
-        204:
-          description: Success
-        404:
-          description: Synonym not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SynonymNotFoundError'
+        '204':
+          description: Delete successfully
 components:
   schemas:
     Synonym:
       type: object
       properties:
-        synonym:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        word:
           type: string
+          example: "happy"
+        synonyms:
+          type: array
+          items:
+            type: string
+          example: ["joyful", "cheerful", "content"]
+      required:
+        - id
+        - word
+        - synonyms
     SynonymNotFoundError:
       type: object
       properties:
         message:
           type: string
-    SynonymsRequest:
+    SynonymRequest:
       type: object
       properties:
-        synonym:
+        word:
           type: string
+          example: "fast"
         synonyms:
           type: array
           items:
             type: string
+          example: ["quick", "rapid", "speedy"]
+      required:
+        - word
+        - synonyms
