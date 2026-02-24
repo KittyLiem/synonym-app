@@ -115,12 +115,11 @@
               <configOptions>
                 <dateLibrary>java21</dateLibrary>
                 <openApiNullable>false</openApiNullable>
-<!--                <delegatePattern>true</delegatePattern>-->
+                <delegatePattern>true</delegatePattern>
                 <apiPackage>org.asa.kitty.synonymapp.openapi.synonyms.api</apiPackage>
                 <modelPackage>org.asa.kitty.synonymapp.openapi.synonyms.api.model</modelPackage>
                 <documentationProvider>source</documentationProvider>
                 <useSpringBoot3>true</useSpringBoot3>
-                <interfaceOnly>true</interfaceOnly>
                 <useJakartaEe>true</useJakartaEe>
               </configOptions>
             </configuration>

@@ -36,7 +36,7 @@ public class SynonymEntity {
     @Column(name = "value", nullable = false)
     private List<String> synonyms;
 
-    protected SynonymEntity() {
+    public SynonymEntity() {
         // required by JPA
     }
 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Synonym Manager</title>
+</head>
+<body>
+
+<h2>Create Synonym</h2>
+
+<form method="post">
+  <label>Term:</label>
+  <input type="text" name="word" required />
+
+  <br/><br/>
+
+  <label>Synonyms (comma separated):</label>
+  <input type="text" name="synonyms" required />
+
+  <br/><br/>
+
+  <button type="submit">Save</button>
+</form>
+
+<hr/>
+
+<h2>Existing Synonyms</h2>
+
+<table border="1">
+  <tr>
+    <th>Term</th>
+    <th>Synonyms</th>
+  </tr>
+  <tr th:each="s : ${synonyms}">
+    <td th:text="${s.word}"></td>
+    <td th:text="${s.synonyms}"></td>
+  </tr>
+</table>
+
+</body>
+</html>
