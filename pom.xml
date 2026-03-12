@@ -32,7 +32,25 @@
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.openapitools</groupId>
+      <artifactId>jackson-databind-nullable</artifactId>
+      <version>0.2.9</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-ui</artifactId>
+      <version>1.8.0</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -75,16 +93,16 @@
             <configuration>
               <inputSpec>${project.basedir}/src/main/resources/api/synonyms.yaml</inputSpec>
               <generatorName>spring</generatorName>
+              <apiPackage>org.asa.kitty.openapi.api</apiPackage>
+              <modelPackage>org.asa.kitty.openapi.model</modelPackage>
               <supportingFilesToGenerate>ApiUtil.java</supportingFilesToGenerate>
-              <templateResourcePath>${project.basedir}/src/templates/JavaSpring</templateResourcePath>
               <configOptions>
                 <dateLibrary>java21</dateLibrary>
                 <openApiNullable>false</openApiNullable>
                 <delegatePattern>true</delegatePattern>
-                <apiPackage>org.asa.kitty.synonymapp.openapi.synonyms.api</apiPackage>
-                <modelPackage>org.asa.kitty.synonymapp.openapi.synonyms.api.model</modelPackage>
                 <documentationProvider>source</documentationProvider>
                 <useSpringBoot3>true</useSpringBoot3>
+                <useJakartaEe>true</useJakartaEe>
               </configOptions>
             </configuration>
           </execution>
